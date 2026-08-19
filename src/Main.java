@@ -1,9 +1,9 @@
 void main() {
 
     Bichinho bichinho = new Bichinho();
+    bichinho.set
 
-    bichinho.setNome("Robin");
-    IO.println(bichinho.getNome());
+
 
 
 }

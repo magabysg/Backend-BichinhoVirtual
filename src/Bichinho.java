@@ -1,60 +1,73 @@
 public class Bichinho {
 
     private String nome;
-    private double fome;
-    private double energia;
+    private int fome;
+    private int energia;
     private String humor;
 
-    public Bichinho() {
+    public Bichinho(String nome) {
+        this.nome = nome;
+        fome = 50;
+        energia = 50;
+        humor = "Normal";
+    }
+
+    public Bichinho(String nome, int fome, int energia, String humor) {
+        this.nome = nome;
+        this.fome = fome;
+        this.energia = energia;
+        this.humor = humor;
     }
 
     public String getNome() {
         return nome;
     }
+
+    public int getFome() {
+        return fome;
+    }
+
+    public int getEnergia() {
+        return energia;
+    }
+
+    public String getHumor() {
+        int i = energia - fome;
+        if (i > 75) {
+            return humor = "Muito feliz!!";
+        } else if (i > 50) {
+            return humor = "Feliz!";
+        } else if (i >= 0) {
+            return humor = "Normal.";
+        } else if (i >= -30) {
+            return humor = "Cansado!";
+        }else {
+            return humor = "Triste. ):";
+        }
+    }
+
+
     public void setNome(String nome) {
         this.nome = nome;
     }
 
-    public double getFome() {
-        return fome;
-    }
-    public void setFome(double fome) {
-        if (fome >= 0 && fome <= 50){
-            IO.println("Faminto!!! Alimente seu bichinho para ele ficar feliz!!");
-        } else {
-            IO.println("Seu bichinho esta saciado!!");
+    public void setFome(int fome) {
+        if (fome >= 0 && fome <= 100) {
             this.fome = fome;
-        }
-    }
-
-    public double getEnergia() {
-        return energia;
-    }
-    public void setEnergia(double energia) {
-        if (energia >= 0 && energia <= 50){
-            IO.println("Esgotado! Hora de descançar!!");
-        }else {
-            IO.println("Vamos brincar!!");
-            this.energia = energia;
-        }
-    }
-
-    public String getHumor() {
-        return humor;
-    }
-    public void setHumor(String humor) {
-        if (fome >= 0 && energia >= 0 && fome <= 50 && energia <= 50){
-            IO.println("Estou feliz!!");
         }else{
-            IO.println("");
-            this.humor = humor;
-    }
+            IO.println("Digite um valor válido!");
+        }
     }
 
-    public Bichinho(String nome, double fome, double energia, String humor) {
-        this.nome = nome;
-        this.fome = fome;
-        this.energia = energia;
+    public void setEnergia(int energia) {
+        if (energia >= 0 && energia <= 100){
+            this.energia = energia;
+    }else{
+            IO.println("Digite um valor válido!");
+        }
+    }
+
+    public void setHumor(String humor) {
         this.humor = humor;
     }
 }
